@@ -13,6 +13,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: update
   cancel-in-progress: false
@@ -24,7 +25,9 @@ jobs:
       - name: Fetch and build
         run: python3 scripts/build.py
       - uses: datasets/datapressr/.github/actions/data-gate@main
-      - name: Commit and push
+      - name: Commit and push; flag the quoted figures for an agent
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if git diff --quiet -- data/ datapackage.json; then echo "Data unchanged"; exit 0; fi
@@ -33,3 +36,6 @@ jobs:
           git add data/ archive/ datapackage.json
           git commit -m "Update data"
           git push
+          if ! gh issue list --state open --search "in:title quoted figures" --json number -q '.[0].number' | grep -q .; then
+            gh issue create --title "New FAO data: update the quoted figures" --body "The data was refreshed and passed its checks. For an agent, no human review needed: update the figures and years quoted in README.md and datapackage.json (description, view titles and text), check them against data/, then close this issue. Search words: quoted figures."
+          fi

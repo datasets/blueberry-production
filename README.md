@@ -1,4 +1,4 @@
-Peru grew almost no blueberries in 2010. In 2024 it harvested 350,000 tonnes, nearly as many as the United States. This dataset shows how many blueberries each country grew, on how much land, every year since 1961.
+Peru grew almost no blueberries in 2010. In 2024 it harvested 350,000 tonnes, nearly as many as the United States. This dataset shows how many blueberries each country grew, and on how much land, by year since 1961.
 
 ## What stands out
 
@@ -16,7 +16,9 @@ Peru grew almost no blueberries in 2010. In 2024 it harvested 350,000 tonnes, ne
 ## Caveats
 
 - **China is missing.** FAO, the UN's food and agriculture agency, has no blueberry figures for it, though China grows them. So the world totals are too low, and we give no country's share of the world.
-- **Not every figure is official.** For 2024, 7 of the 38 country figures are estimates or worked out by FAO, Chile's and Morocco's among them. Check the status columns before quoting one.
+- **Not every figure is official.** For 2024, 7 of the 35 countries with a harvest have figures that are estimates or worked out by FAO, Chile's and Morocco's among them. Check the status columns before quoting one.
+- **Many countries start later than 1961,** Peru in 2010 and Chile in 1991 for example. A 0 means the country reported none.
+- **Harvests per hectare are rough.** Some countries report all the land planted, not only the land harvested, so treat harvests per hectare as rough. FAO's [method note](https://files-faostat.fao.org/production/QCL/QCL_methodology_e.pdf) also says its fruit figures mostly cover orchards grown for sale.
 - **The file runs to 2024.** FAO publishes each year's figures about a year later.
 
 ## Source and licence

@@ -1,7 +1,7 @@
 {
   "name": "blueberry-production",
   "title": "Blueberry Production by Country",
-  "description": "Peru grew almost no blueberries in 2010. In 2024 it harvested 350,000 tonnes, nearly as many as the United States. Blueberries harvested, land used and yield by country, every year since 1961.",
+  "description": "Peru grew almost no blueberries in 2010. In 2024 it harvested 350,000 tonnes, nearly as many as the United States. Blueberries harvested, land used and yield by country and year since 1961.",
   "keywords": [
     "blueberry production by country",
     "blueberry statistics",
@@ -42,7 +42,7 @@
             "year"
           ],
           "dateField": "year",
-          "maxKeyLoss": 100
+          "maxKeyLoss": 0.03
         }
       }
     }
@@ -84,7 +84,7 @@
           {
             "name": "area_hectares",
             "type": "integer",
-            "description": "Land the harvest came from, hectares."
+            "description": "Land the harvest came from, hectares. Some countries report all the land planted."
           },
           {
             "name": "yield_tonnes_per_hectare",
@@ -128,7 +128,7 @@
           {
             "name": "area_hectares",
             "type": "integer",
-            "description": "Land the harvest came from, hectares."
+            "description": "Land the harvest came from, hectares. Some countries report all the land planted."
           },
           {
             "name": "yield_tonnes_per_hectare",
