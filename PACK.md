@@ -20,9 +20,9 @@ Post (own channels):
 
 Credit: Source: FAO, FAOSTAT (CC BY 4.0).
 
-Never: call Peru the world's second-largest grower (China has no figures); suggest FAO endorses this; use it to promote a company.
+Never: call Peru the world's second-largest grower or the United States the largest (China has no figures and probably grows more); suggest FAO endorses this; use it to promote a company.
 
-Companion story angle: How did Peru take over the blueberry shelf?
+Companion story angle: How did Peru become a blueberry giant in ten years? (Exports still to be checked.)
 
 ## bluesky
 

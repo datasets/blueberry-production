@@ -1,7 +1,7 @@
 {
   "name": "blueberry-production",
   "title": "Blueberry Production by Country",
-  "description": "Peru grew almost no blueberries in 2010. In 2024 it harvested 350,000 tonnes, nearly as many as the United States. Blueberries harvested, land used and yield by country and year since 1961.",
+  "description": "Peru grew almost no blueberries in 2010. In 2024 it harvested 350,000 tonnes, nearly as many as the United States. Blueberries harvested, land used and yield by country and year since 1961. China is not covered.",
   "keywords": [
     "blueberry production by country",
     "blueberry statistics",
@@ -143,7 +143,7 @@
     {
       "name": "peru",
       "title": "Peru went from almost no blueberries to nearly as many as America in 14 years",
-      "description": "Blueberries harvested, thousand tonnes a year, 2005 to 2024. Peru's harvest rose from 30 tonnes in 2010 to 354,000 in 2024. The United States harvested 402,000 tonnes and Chile 97,000. FAO has no figures for China.",
+      "description": "Blueberries harvested, thousand tonnes a year, 2005 to 2024. Peru's harvest rose from 30 tonnes in 2010 to 354,000 in 2024. The United States harvested 402,000 tonnes and Chile 97,000. Chile's figures are FAO estimates. China, probably the largest grower, is missing because FAO has no figures for it.",
       "resources": [
         "countries"
       ],
@@ -516,7 +516,7 @@
     {
       "name": "growers",
       "title": "Peru is now second only to the United States, among countries with figures",
-      "description": "The ten countries with the largest blueberry harvests in 2024, thousand tonnes. China also grows blueberries, but FAO has no figures for it, so it is missing here.",
+      "description": "The ten countries with the largest blueberry harvests in 2024, thousand tonnes. China, probably the largest grower, is missing because FAO has no figures for it.",
       "resources": [
         "countries"
       ],

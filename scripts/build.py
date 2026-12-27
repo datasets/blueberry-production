@@ -48,7 +48,7 @@ num = lambda v, f=".0f": "" if v is None else format(v, f)
 years = range(1961, max(y for _, y in cells) + 1)
 for y in years:
     w, s = get((world, y), "production")[0], sum(get((c, y), "production")[0] or 0 for c in growers)
-    assert w and abs(w - s) <= .01 * w, ("countries do not add up to the world", y, w, s)
+    assert w and abs(w - s) <= (.01 if y == 2019 else .001) * w, ("countries do not add up to the world", y, w, s)
 
 def write(name, rows):
     with open(ROOT / "data" / name, "w", newline="", encoding="utf-8") as h: o = csv.DictWriter(h, list(rows[0]), lineterminator="\n"); o.writeheader(); o.writerows(rows)
