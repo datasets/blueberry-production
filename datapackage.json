@@ -1,0 +1,672 @@
+{
+  "name": "blueberry-production",
+  "title": "Blueberry Production by Country",
+  "description": "Peru grew almost no blueberries in 2010. In 2024 it harvested 350,000 tonnes, nearly as many as the United States. Blueberries harvested, land used and yield by country, every year since 1961.",
+  "keywords": [
+    "blueberry production by country",
+    "blueberry statistics",
+    "Peru blueberries",
+    "largest blueberry producers",
+    "blueberry farming",
+    "FAOSTAT blueberries",
+    "fruit production"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://www.fao.org/contact-us/terms/db-terms-of-use/en/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FAO, FAOSTAT: Crops and livestock products",
+      "path": "https://www.fao.org/faostat/en/#data/QCL"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "maxLagDays": 550,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "world": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "countries": {
+          "key": [
+            "country",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 100
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "countries",
+      "path": "data/countries.csv",
+      "title": "Blueberries grown by country and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, as FAO names it. Some no longer exist."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter country code."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of harvest."
+          },
+          {
+            "name": "production_tonnes",
+            "type": "integer",
+            "description": "Blueberries harvested in the year, tonnes."
+          },
+          {
+            "name": "area_hectares",
+            "type": "integer",
+            "description": "Land the harvest came from, hectares."
+          },
+          {
+            "name": "yield_tonnes_per_hectare",
+            "type": "number",
+            "description": "Tonnes harvested per hectare."
+          },
+          {
+            "name": "production_status",
+            "type": "string",
+            "description": "How FAO got the harvest figure: official, estimate, imputed (worked out by FAO) or other source."
+          },
+          {
+            "name": "area_status",
+            "type": "string",
+            "description": "How FAO got the land figure: official, estimate, imputed (worked out by FAO) or other source."
+          }
+        ]
+      }
+    },
+    {
+      "name": "world",
+      "path": "data/world.csv",
+      "title": "Blueberries grown in all countries FAO has figures for, by year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of harvest."
+          },
+          {
+            "name": "production_tonnes",
+            "type": "integer",
+            "description": "Blueberries harvested in the year, tonnes."
+          },
+          {
+            "name": "area_hectares",
+            "type": "integer",
+            "description": "Land the harvest came from, hectares."
+          },
+          {
+            "name": "yield_tonnes_per_hectare",
+            "type": "number",
+            "description": "Tonnes harvested per hectare."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "peru",
+      "title": "Peru went from almost no blueberries to nearly as many as America in 14 years",
+      "description": "Blueberries harvested, thousand tonnes a year, 2005 to 2024. Peru's harvest rose from 30 tonnes in 2010 to 354,000 in 2024. The United States harvested 402,000 tonnes and Chile 97,000. FAO has no figures for China.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.yr >= 2005 && isValid(datum.production_tonnes) && datum.production_tonnes !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.production_tonnes)/1000",
+            "as": "v"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.country == 'United States of America'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 5,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 2005,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Thousand tonnes a year",
+                  "tickCount": 5,
+                  "format": ",d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Thousand tonnes",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.country == 'Chile'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#c9ced6"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 5,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 2005,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Thousand tonnes a year",
+                  "tickCount": 5,
+                  "format": ",d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Thousand tonnes",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.country == 'Peru'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.8,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 5,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 2005,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Thousand tonnes a year",
+                  "tickCount": 5,
+                  "format": ",d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Thousand tonnes",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last && datum.country == 'Peru'"
+              },
+              {
+                "calculate": "'Peru'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 5,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 2005,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Thousand tonnes a year",
+                  "tickCount": 5,
+                  "format": ",d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last && datum.country == 'United States of America'"
+              },
+              {
+                "calculate": "'US'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 5,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 2005,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Thousand tonnes a year",
+                  "tickCount": 5,
+                  "format": ",d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last && datum.country == 'Chile'"
+              },
+              {
+                "calculate": "'Chile'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 5,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 2005,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Thousand tonnes a year",
+                  "tickCount": 5,
+                  "format": ",d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "growers",
+      "title": "Peru is now second only to the United States, among countries with figures",
+      "description": "The ten countries with the largest blueberry harvests in 2024, thousand tonnes. China also grows blueberries, but FAO has no figures for it, so it is missing here.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.yr == 2024 && datum.production_tonnes !== '' && isValid(datum.production_tonnes)"
+          },
+          {
+            "calculate": "toNumber(datum.production_tonnes)/1000",
+            "as": "v"
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "rk"
+              }
+            ],
+            "sort": [
+              {
+                "field": "v",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rk <= 10"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": {
+                  "field": "v",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": "",
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelLimit": 190,
+                  "labelColor": "#111827",
+                  "labelExpr": "datum.label == 'United States of America' ? 'United States' : datum.label == 'Iran (Islamic Republic of)' ? 'Iran' : datum.label == 'Syrian Arab Republic' ? 'Syria' : datum.label == 'China, mainland' ? 'China' : datum.label"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    520
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.country == 'Peru'",
+                  "value": "#111827"
+                },
+                "value": "#c9ced6"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Thousand tonnes in 2024",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 13,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": {
+                  "field": "v",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": "",
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelLimit": 190,
+                  "labelColor": "#111827",
+                  "labelExpr": "datum.label == 'United States of America' ? 'United States' : datum.label == 'Iran (Islamic Republic of)' ? 'Iran' : datum.label == 'Syrian Arab Republic' ? 'Syria' : datum.label == 'China, mainland' ? 'China' : datum.label"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    520
+                  ]
+                }
+              },
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ",.0f"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
